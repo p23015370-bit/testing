@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>搜索结果</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial;
+        margin: 0;
+        padding: 24px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .title {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 8px;
+      }
+      .meta {
+        opacity: 0.7;
+        margin: 0 0 18px;
+      }
+      .item {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .item a {
+        font-size: 18px;
+        font-weight: 700;
+        color: inherit;
+        text-decoration: none;
+      }
+      .item a:hover {
+        text-decoration: underline;
+      }
+      .snippet {
+        margin: 8px 0 0;
+        line-height: 1.8;
+        opacity: 0.85;
+      }
+      mark {
+        padding: 0 3px;
+      }
+      .empty {
+        padding: 24px 0;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 class="title">搜索结果</h1>
+      <p class="meta" id="meta"></p>
+      <div id="results"></div>
+    </div>
+
+    <script>
+      const SEARCH_INDEX = [
+        {
+          title: "产品展示",
+          url: "productview.html",
+          content:
+            "高韧性 强拉伸 不易断裂 更适合高速缠绕 纳米多层结构 保持力 托盘运输稳定性",
+        },
+        {
+          title: "联系我们",
+          url: "../pages/contactus.html",
+          content: "联系方式 电话 邮箱 地址 表单 咨询 合作",
+        },
+        {
+          title: "关于我们",
+          url: "about.html",
+          content: "我们永远只做最好的 更少材料做到更稳固 理念 工艺 配方",
+        },
+      ];
+
+      function getQueryParam(name) {
+        const params = new URLSearchParams(window.location.search);
+        return (params.get(name) || "").trim();
+      }
+
+      function highlight(text, keywords) {
+        let out = text;
+        keywords.forEach((k) => {
+          if (!k) return;
+          const reg = new RegExp(
+            k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+            "ig",
+          );
+          out = out.replace(reg, (m) => `<mark>${m}</mark>`);
+        });
+        return out;
+      }
+
+      function matchItem(item, keywords) {
+        const hay = (item.title + " " + item.content).toLowerCase();
+        return keywords.every((k) => hay.includes(k.toLowerCase()));
+      }
+
+      const q = getQueryParam("q");
+      const meta = document.getElementById("meta");
+      const resultsEl = document.getElementById("results");
+
+      if (!q) {
+        meta.textContent = "请输入关键词后再搜索。";
+        resultsEl.innerHTML = `<div class="empty">没有查询关键词。</div>`;
+      } else {
+        const keywords = q.split(/\s+/).filter(Boolean);
+
+        const hits = SEARCH_INDEX.filter((item) => matchItem(item, keywords));
+
+        meta.textContent = `关键词：${q} · 共 ${hits.length} 条结果`;
+
+        if (hits.length === 0) {
+          resultsEl.innerHTML = `<div class="empty">没有找到相关内容，请换个关键词试试。</div>`;
+        } else {
+          resultsEl.innerHTML = hits
+            .map((item) => {
+              const snippet =
+                item.content.slice(0, 90) +
+                (item.content.length > 90 ? "..." : "");
+              return `
+            <div class="item">
+              <a href="${item.url}">${highlight(item.title, keywords)}</a>
+              <p class="snippet">${highlight(snippet, keywords)}</p>
+            </div>
+          `;
+            })
+            .join("");
+        }
+      }
+    </script>
+  </body>
+</html>

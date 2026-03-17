@@ -1,0 +1,65 @@
+/* ============================
+   Service page (service.css)
+   只放本页新增/覆盖样式
+   ============================ */
+
+/* 证书说明文案 */
+.certNote{
+  margin: 0 0 14px;
+  line-height: 1.8;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* 证书网格：可按需要微调间距 */
+.certGrid{
+  margin-top: 14px;
+}
+
+/* 证书图片容器：更适合证书展示 */
+.certImgBox{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f1f5f9;
+  position: relative;
+}
+
+/* 证书图片：不裁切文字 */
+.certImg{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #ffffff;
+}
+
+/* ============================
+   内容滚动出现动画（reveal）
+   ============================ */
+.reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-in{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 网格卡片稍快一点 */
+.pvGrid .pvCard.reveal{
+  transition-duration: .55s;
+}
+
+/* 用户减少动态效果：直接显示 */
+@media (prefers-reduced-motion: reduce){
+  .reveal,
+  .reveal.is-in{
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

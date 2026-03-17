@@ -1,0 +1,270 @@
+/* ============================
+   contactus.css
+   联系我们：左信息 + 右图片 + 地图
+   ============================ */
+
+/* 标题区 */
+.cuSheet{
+  padding: 6px 2px 0;
+}
+
+.cuSheetTop{
+  margin-bottom: 10px;
+}
+
+.cuSheetTitle{
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.cuSheetSub{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ============================
+   按钮：深蓝 / 大红 + shadow
+   ============================ */
+.cuSheetActions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  margin-bottom: 18px; /* 避免撞 divider */
+}
+
+.cuSheetBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+/* 深蓝（你之前写成 #600000，我保留你的色，但阴影按蓝色会怪，改成同色系） */
+.cuSheetBtn.btnBlue{
+  background: #0b3d91; /* 深蓝 */
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(11, 61, 145, 0.35);
+}
+.cuSheetBtn.btnBlue:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(11, 61, 145, 0.42);
+}
+.cuSheetBtn.btnBlue:active{
+  transform: translateY(0);
+  box-shadow: 0 10px 22px rgba(11, 61, 145, 0.30);
+}
+
+/* 大红 */
+.cuSheetBtn.btnRed{
+  background: #d90429;
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(217, 4, 41, 0.32);
+}
+.cuSheetBtn.btnRed:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(217, 4, 41, 0.40);
+}
+.cuSheetBtn.btnRed:active{
+  transform: translateY(0);
+  box-shadow: 0 10px 22px rgba(217, 4, 41, 0.28);
+}
+
+/* ============================
+   ✅ 关键：统一内缩，避免贴边
+   ============================ */
+:root{
+  --inset: 18px; /* 你想更宽就改 22px */
+}
+
+/* 强制本页所有内容都在 wrap 里对齐（防止某些全宽样式影响） */
+.pvMain .wrap{
+  padding-left: var(--inset) !important;
+  padding-right: var(--inset) !important;
+  box-sizing: border-box;
+}
+
+/* ============================
+   左信息 + 右图片（删除表格后的布局）
+   ============================ */
+.contactSplit{
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: start;
+  margin-top: 10px;
+
+  /* 再保险：确保不会被拉到屏幕最左 */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.contactInfo{
+  max-width: 100%;
+}
+
+/* 左侧列表 */
+.contactListPlain{
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+/* 每一行：icon + 文本 */
+.contactRow{
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.contactIcon{
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b3d91;
+}
+
+.contactIcon svg{
+  width: 22px;
+  height: 22px;
+}
+
+.contactLabel{
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.2px;
+  margin-bottom: 2px;
+}
+
+.contactValue{
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+}
+.contactValue:hover{
+  text-decoration: underline;
+}
+
+.contactValueText{
+  font-size: 14px;
+  color: #0f172a;
+  line-height: 1.8;
+}
+
+/* 右侧图片：外框+内边距，避免贴边 */
+.contactMedia{
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  background: #fff;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.contactImg{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  object-fit: initial;
+  min-height: 0;
+  border-radius: 0;
+  background: transparent;
+
+transform: translateX(20px) translateY(14px);
+
+}
+/* ✅ 移动整个右侧图片卡片 */
+.contactMedia{
+  position: relative !important;
+  left: 50px !important;   /* 往右 */
+  top: 20px !important;    /* 往下 */
+  border:1px solid black !important;
+}
+
+
+/* ============================
+   地图（保持 + 不贴边）
+   ============================ */
+.cuMapWrap{
+  margin-top: 18px;
+}
+
+.cuMapHeader{
+  margin: 0 0 10px;
+}
+
+/* 地图盒子也在版心内（wrap 已 padding），这里不需要再加 margin */
+.cuMapBox{
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.cuMap{
+  width: 100%;
+  height: 340px;
+  border: 0;
+  display: block;
+  background: #f1f5f9;
+}
+
+/* ============================
+   reveal 动画
+   ============================ */
+.reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-in{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal,
+  .reveal.is-in{
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================
+   响应式
+   ============================ */
+@media (max-width: 900px){
+  :root{ --inset: 14px; }
+
+  .contactSplit{
+    grid-template-columns: 1fr;
+  }
+
+  .contactImg{
+    min-height: 240px;
+  }
+
+  .cuMap{
+    height: 280px;
+  }
+}
